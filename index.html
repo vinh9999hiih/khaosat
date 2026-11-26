@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Khảo Sát: Ảnh Hưởng Của AI Đến Tự Học Lập Trình (Sinh Viên CNTT)</title>
+  <meta name="description" content="Phiếu khảo sát nghiên cứu khoa học về ảnh hưởng của việc sử dụng các công cụ AI (ChatGPT, Gemini, GitHub Copilot...) đến khả năng tự học lập trình của sinh viên ngành Công nghệ thông tin.">
+  <meta name="theme-color" content="#4f46e5">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234f46e5'><path d='M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z'/></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css?v=20261126_1">
+</head>
+<body class="bg-tech-grid text-slate-800 antialiased min-h-screen flex flex-col font-sans selection:bg-indigo-600 selection:text-white">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-cyan-500 flex items-center justify-center text-white shadow-md shadow-indigo-500/20 shrink-0">
+          <i class="fa-solid fa-code text-base"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="text-base sm:text-lg font-extrabold tracking-tight font-display text-slate-900 truncate">IT-AI RESEARCH</span>
+            <span class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 shrink-0">CNTT · 2026</span>
+          </div>
+          <p class="text-xs text-slate-500 hidden sm:block truncate">Khảo sát ảnh hưởng của AI đến khả năng tự học lập trình</p>
+        </div>
+      </div>
+
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold shrink-0">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span>Đang thu thập</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <!-- HERO BANNER -->
+    <section class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-indigo-950/15 mb-7 relative overflow-hidden">
+      <div class="absolute -right-10 -top-12 w-64 h-64 rounded-full bg-indigo-500/15 blur-3xl pointer-events-none"></div>
+      <div class="absolute right-8 bottom-2 opacity-10 pointer-events-none hidden sm:block">
+        <i class="fa-solid fa-laptop-code text-8xl"></i>
+      </div>
+
+      <div class="relative z-10 max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 text-cyan-300 text-xs font-mono mb-4">
+          <i class="fa-solid fa-terminal text-[11px]"></i>
+          <span>survey_topic = "AI &amp; Tự Học Lập Trình"</span>
+        </div>
+
+        <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight font-display leading-snug mb-3">
+          Ảnh Hưởng Của Công Cụ AI Đến Khả Năng Tự Học Lập Trình Của Sinh Viên CNTT
+        </h1>
+
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-5">
+          Khảo sát nhằm đánh giá thực trạng sử dụng ChatGPT, Gemini, GitHub Copilot… trong học tập; phân tích lợi ích, nguy cơ phụ thuộc và đề xuất phương pháp tự học lập trình hiệu quả.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-300 font-medium">
+          <span class="flex items-center gap-1.5"><i class="fa-regular fa-clock text-cyan-400"></i> 2 – 3 phút hoàn thành</span>
+          <span class="flex items-center gap-1.5"><i class="fa-solid fa-list-check text-cyan-400"></i> 4 phần theo mục tiêu nghiên cứu</span>
+          <span class="flex items-center gap-1.5"><i class="fa-solid fa-user-shield text-cyan-400"></i> Bảo mật &amp; ẩn danh</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRESS TRACKER -->
+    <section id="progress-wrapper" class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm mb-6">
+      <div class="flex items-center justify-between mb-2.5 gap-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600" id="step-badge">Phần 1 / 4: Thông tin chung</span>
+        <span class="text-xs font-semibold text-slate-500 font-mono" id="progress-percent">25%</span>
+      </div>
+      <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-4">
+        <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-indigo-600 to-cyan-500 rounded-full transition-all duration-300" style="width: 25%;"></div>
+      </div>
+
+      <div class="grid grid-cols-4 gap-2 text-center">
+        <div id="dot-1" class="step-dot active flex flex-col items-center gap-1">
+          <div class="dot-circle w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold">1</div>
+          <span class="dot-label text-[11px] sm:text-xs">Thông tin</span>
+        </div>
+        <div id="dot-2" class="step-dot flex flex-col items-center gap-1">
+          <div class="dot-circle w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold">2</div>
+          <span class="dot-label text-[11px] sm:text-xs">Thực trạng</span>
+        </div>
+        <div id="dot-3" class="step-dot flex flex-col items-center gap-1">
+          <div class="dot-circle w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold">3</div>
+          <span class="dot-label text-[11px] sm:text-xs">Lợi ích &amp; Rủi ro</span>
+        </div>
+        <div id="dot-4" class="step-dot flex flex-col items-center gap-1">
+          <div class="dot-circle w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold">4</div>
+          <span class="dot-label text-[11px] sm:text-xs">Giải pháp</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- INLINE VALIDATION ALERT -->
+    <div id="validation-banner" class="hidden mb-5 rounded-2xl bg-red-50 border border-red-200 px-4 py-3.5 text-red-700 text-sm flex items-start gap-3 shadow-sm">
+      <i class="fa-solid fa-circle-exclamation mt-0.5 text-red-500"></i>
+      <div>
+        <p class="font-bold">Vui lòng hoàn thành câu hỏi bắt buộc</p>
+        <p id="validation-message" class="text-xs sm:text-sm text-red-600 mt-0.5"></p>
+      </div>
+    </div>
+
+    <!-- SURVEY FORM -->
+    <form id="ai-survey-form" onsubmit="return false;" novalidate>
+
+      <!-- ================= STEP 1: THÔNG TIN CHUNG ================= -->
+      <div id="step-content-1" class="step-content space-y-5 animate-fade-in">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm space-y-6">
+          <div class="border-b border-slate-100 pb-4">
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 mb-2">Phần 1 · Nhân khẩu học</span>
+            <h2 class="text-xl font-bold font-display text-slate-900">Thông Tin Sinh Viên Tham Gia</h2>
+            <p class="text-sm text-slate-500 mt-1">Thông tin chỉ phục vụ phân loại mẫu thống kê trong nghiên cứu học thuật.</p>
+          </div>
+
+          <!-- Q1.1: Họ tên -->
+          <div>
+            <label for="input-fullname" class="block text-sm font-bold text-slate-800 mb-1.5">
+              1. Họ và tên (hoặc Nickname) <span class="font-normal text-slate-400">— Không bắt buộc</span>
+            </label>
+            <input type="text" id="input-fullname" placeholder="Để trống nếu bạn muốn khảo sát hoàn toàn ẩn danh..."
+              class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none text-sm transition">
+          </div>
+
+          <!-- Q1.2: Năm học -->
+          <div id="q-academic-year" class="rounded-2xl p-1 -m-1 transition">
+            <label class="block text-sm font-bold text-slate-800 mb-2.5">
+              2. Bạn hiện đang là sinh viên năm mấy? <span class="text-red-500">*</span>
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              <label class="choice-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                <input type="radio" name="academic_year" value="Năm 1" class="w-4 h-4">
+                <span class="choice-title text-sm font-medium text-slate-700">Sinh viên Năm 1</span>
+              </label>
+              <label class="choice-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                <input type="radio" name="academic_year" value="Năm 2" class="w-4 h-4">
+                <span class="choice-title text-sm font-medium text-slate-700">Sinh viên Năm 2</span>
+              </label>
+              <label class="choice-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                <input type="radio" name="academic_year" value="Năm 3" class="w-4 h-4">
+                <span class="choice-title text-sm font-medium text-slate-700">Sinh viên Năm 3</span>
+              </label>
+              <label class="choice-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                <input type="radio" name="academic_year" value="Năm 4 / Năm cuối" class="w-4 h-4">
+                <span class="choice-title text-sm font-medium text-slate-700">Năm 4 / Năm cuối</span>
+              </label>
+              <label class="choice-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white sm:col-span-2 lg:col-span-2">
+                <input type="radio" name="academic_year" value="Khác (Liên thông / Mới tốt nghiệp)" class="w-4 h-4">
+                <span class="choice-title text-sm font-medium text-slate-700">Khác (Liên thông / Học nghề IT / Mới ra trường)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Q1.3: Chuyên ngành -->
+          <div id="q-major" class="rounded-2xl p-1 -m-1 transition">
+            <label class="block text-sm font-bold text-slate-800 mb-2.5">
+              3. Chuyên ngành hoặc định hướng lập trình chính của bạn? <span class="text-red-500">*</span>
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="choice-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                <input type="radio" name="major" value="Kỹ thuật phần mềm / Web & Mobile" class="w-4 h-4">
+                <span class="choice-title text-sm font-medium text-slate-700">Kỹ thuật phần mềm / Web &amp; Mobile</span>
+              </label>
+              <label class="choice-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                <input type="radio" name="major" value="Khoa học dữ liệu / AI" class="w-4 h-4">
+                <span class="choice-title text-sm font-medium text-slate-700">Khoa học dữ liệu / Trí tuệ nhân tạo (AI)</span>
+              </label>
+              <label class="choice-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                <input type="radio" name="major" value="An toàn thông tin / Mạng máy tính" class="w-4 h-4">
+                <span class="choice-title text-sm font-medium text-slate-700">An toàn thông tin / Mạng máy tính</span>
+              </label>
+              <label class="choice-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                <input type="radio" name="major" value="Hệ thống thông tin / CNTT chung" class="w-4 h-4">
+                <span class="choice-title text-sm font-medium text-slate-700">Hệ thống thông tin / CNTT chung</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Q1.4: Nền tảng lập trình -->
+          <div id="q-baseline" class="rounded-2xl p-1 -m-1 transition">
+            <label class="block text-sm font-bold text-slate-800 mb-2.5">
+              4. Tự đánh giá nền tảng lập trình của bạn (trước hoặc khi không dùng AI)? <span class="text-red-500">*</span>
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="choice-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                <input type="radio" name="coding_baseline" value="Mới bắt đầu" class="w-4 h-4 mt-0.5">
+                <div>
+                  <span class="choice-title block text-sm font-medium text-slate-800">Mới bắt đầu</span>
+                  <span class="text-xs text-slate-500">Đang làm quen cú pháp cơ bản (C/C++, Python...)</span>
+                </div>
+              </label>
+              <label class="choice-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                <input type="radio" name="coding_baseline" value="Trung bình" class="w-4 h-4 mt-0.5">
+                <div>
+                  <span class="choice-title block text-sm font-medium text-slate-800">Trung bình</span>
+                  <span class="text-xs text-slate-500">Tự viết được chương trình nhỏ, hiểu thuật toán cơ bản</span>
+                </div>
+              </label>
+              <label class="choice-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                <input type="radio" name="coding_baseline" value="Khá" class="w-4 h-4 mt-0.5">
+                <div>
+                  <span class="choice-title block text-sm font-medium text-slate-800">Khá</span>
+                  <span class="text-xs text-slate-500">Làm được đồ án môn học, biết đọc tài liệu kỹ thuật</span>
+                </div>
+              </label>
+              <label class="choice-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                <input type="radio" name="coding_baseline" value="Tốt / Thành thạo" class="w-4 h-4 mt-0.5">
+                <div>
+                  <span class="choice-title block text-sm font-medium text-slate-800">Tốt / Thành thạo</span>
+                  <span class="text-xs text-slate-500">Nắm vững kiến trúc, đã đi thực tập hoặc làm dự án thực tế</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="pt-3 flex justify-end">
+            <button type="button" onclick="validateAndGoToStep(2)"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-md shadow-indigo-500/25 transition cursor-pointer">
+              <span>Tiếp tục: Thực trạng dùng AI</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= STEP 2: THỰC TRẠNG SỬ DỤNG AI (MỤC TIÊU 1) ================= -->
+      <div id="step-content-2" class="step-content hidden space-y-5 animate-fade-in">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm space-y-6">
+          <div class="border-b border-slate-100 pb-4">
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-cyan-50 text-cyan-700 mb-2">Phần 2 · Mục tiêu 1</span>
+            <h2 class="text-xl font-bold font-display text-slate-900">Thực Trạng Sử Dụng Công Cụ AI Trong Học Lập Trình</h2>
+            <p class="text-sm text-slate-500 mt-1">Tìm hiểu mức độ phổ biến, công cụ và thói quen tương tác với AI khi tự học code.</p>
+          </div>
+
+          <!-- Q2.1: Tần suất sử dụng -->
+          <div id="q-ai-frequency" class="rounded-2xl p-1 -m-1 transition">
+            <label class="block text-sm font-bold text-slate-800 mb-2.5">
+              5. Tần suất bạn sử dụng các công cụ AI khi học lập trình? <span class="text-red-500">*</span>
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="choice-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                <input type="radio" name="ai_frequency" value="Thường xuyên (hầu như mỗi ngày)" class="w-4 h-4 mt-0.5">
+                <div>
+                  <span class="choice-title block text-sm font-medium text-slate-800">Thường xuyên</span>
+                  <span class="text-xs text-slate-500">Hầu như buổi học hoặc buổi code nào cũng mở AI</span>
+                </div>
+              </label>
+              <label class="choice-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                <input type="radio" name="ai_frequency" value="Khá thường xuyên (vài lần/tuần)" class="w-4 h-4 mt-0.5">
+                <div>
+                  <span class="choice-title block text-sm font-medium text-slate-800">Khá thường xuyên</span>
+                  <span class="text-xs text-slate-500">Khoảng 2–4 lần/tuần khi làm bài tập hoặc đồ án</span>
+                </div>
+              </label>
+              <label class="choice-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                <input type="radio" name="ai_frequency" value="Thỉnh thoảng / Hiếm khi" class="w-4 h-4 mt-0.5">
+                <div>
+                  <span class="choice-title block text-sm font-medium text-slate-800">Thỉnh thoảng / Hiếm khi</span>
+                  <span class="text-xs text-slate-500">Chỉ hỏi AI khi gặp lỗi quá khó hoặc bí ý tưởng</span>
+                </div>
+              </label>
+              <label class="choice-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                <input type="radio" name="ai_frequency" value="Chưa từng sử dụng" class="w-4 h-4 mt-0.5">
+                <div>
+                  <span class="choice-title block text-sm font-medium text-slate-800">Chưa từng sử dụng</span>
+                  <span class="text-xs text-slate-500">Tôi chỉ tự đọc tài liệu, sách giáo trình hoặc hỏi bạn bè</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Conditional block: Shown when user USES AI -->
+          <div id="ai-user-details" class="space-y-6">
+            <!-- Q2.2: Công cụ AI -->
+            <div id="q-ai-tools" class="rounded-2xl p-1 -m-1 transition">
+              <label class="block text-sm font-bold text-slate-800 mb-1">
+                6. Bạn thường sử dụng công cụ AI nào? <span class="text-red-500">*</span>
+              </label>
+              <p class="text-xs text-slate-500 mb-2.5">Có thể chọn nhiều công cụ cùng lúc.</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                <label class="choice-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                  <input type="checkbox" name="ai_tools" value="ChatGPT" class="w-4 h-4 rounded">
+                  <span class="choice-title text-sm font-medium text-slate-700">ChatGPT (OpenAI)</span>
+                </label>
+                <label class="choice-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                  <input type="checkbox" name="ai_tools" value="Google Gemini" class="w-4 h-4 rounded">
+                  <span class="choice-title text-sm font-medium text-slate-700">Google Gemini</span>
+                </label>
+                <label class="choice-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                  <input type="checkbox" name="ai_tools" value="GitHub Copilot" class="w-4 h-4 rounded">
+                  <span class="choice-title text-sm font-medium text-slate-700">GitHub Copilot</span>
+                </label>
+                <label class="choice-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                  <input type="checkbox" name="ai_tools" value="Claude" class="w-4 h-4 rounded">
+                  <span class="choice-title text-sm font-medium text-slate-700">Claude (Anthropic)</span>
+                </label>
+                <label class="choice-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                  <input type="checkbox" name="ai_tools" value="Cursor / Windsurf / AI IDE" class="w-4 h-4 rounded">
+                  <span class="choice-title text-sm font-medium text-slate-700">Cursor / AI IDE</span>
+                </label>
+                <label class="choice-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                  <input type="checkbox" name="ai_tools" value="Khác (DeepSeek, Blackbox, Perplexity...)" class="w-4 h-4 rounded">
+                  <span class="choice-title text-sm font-medium text-slate-700">DeepSeek / Khác</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Q2.3: Mục đích sử dụng -->
+            <div id="q-ai-purposes" class="rounded-2xl p-1 -m-1 transition">
+              <label class="block text-sm font-bold text-slate-800 mb-1">
+                7. Bạn thường dùng AI để làm gì khi tự học lập trình? <span class="text-red-500">*</span>
+              </label>
+              <p class="text-xs text-slate-500 mb-2.5">Chọn tất cả các mục đích bạn thường thực hiện.</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <label class="choice-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                  <input type="checkbox" name="ai_purposes" value="Giải thích code & thuật toán" class="w-4 h-4 mt-0.5 rounded">
+                  <span class="choice-title text-sm font-medium text-slate-700">Giải thích đoạn code, khái niệm &amp; thuật toán khó hiểu</span>
+                </label>
+                <label class="choice-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                  <input type="checkbox" name="ai_purposes" value="Tìm và sửa lỗi (Debug)" class="w-4 h-4 mt-0.5 rounded">
+                  <span class="choice-title text-sm font-medium text-slate-700">Tìm nguyên nhân lỗi (bug) và gợi ý cách sửa</span>
+                </label>
+                <label class="choice-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                  <input type="checkbox" name="ai_purposes" value="Sinh code mẫu / gợi ý cấu trúc" class="w-4 h-4 mt-0.5 rounded">
+                  <span class="choice-title text-sm font-medium text-slate-700">Viết code mẫu (boilerplate) &amp; gợi ý cấu trúc dự án</span>
+                </label>
+                <label class="choice-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                  <input type="checkbox" name="ai_purposes" value="Giải trọn vẹn bài tập" class="w-4 h-4 mt-0.5 rounded">
+                  <span class="choice-title text-sm font-medium text-slate-700">Nhờ AI giải trọn vẹn bài tập khi cần chạy kịp deadline</span>
+                </label>
+                <label class="choice-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                  <input type="checkbox" name="ai_purposes" value="Tối ưu code / viết test" class="w-4 h-4 mt-0.5 rounded">
+                  <span class="choice-title text-sm font-medium text-slate-700">Tối ưu hóa (refactor), viết comment &amp; test case</span>
+                </label>
+                <label class="choice-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                  <input type="checkbox" name="ai_purposes" value="Học ngôn ngữ / framework mới" class="w-4 h-4 mt-0.5 rounded">
+                  <span class="choice-title text-sm font-medium text-slate-700">Tóm tắt tài liệu &amp; học ngôn ngữ / framework mới</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Q2.4: Thói quen tiếp cận bài tập -->
+            <div id="q-problem-approach" class="rounded-2xl p-1 -m-1 transition">
+              <label class="block text-sm font-bold text-slate-800 mb-2.5">
+                8. Khi gặp một bài tập lập trình mới, bạn thường làm gì đầu tiên? <span class="text-red-500">*</span>
+              </label>
+              <div class="space-y-2.5">
+                <label class="choice-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                  <input type="radio" name="problem_approach" value="Tự suy nghĩ & code trước, bí mới hỏi AI" class="w-4 h-4 mt-0.5">
+                  <span class="choice-title text-sm font-medium text-slate-700">Tự phân tích đề và tự code trước; chỉ hỏi AI khi bị kẹt lâu</span>
+                </label>
+                <label class="choice-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                  <input type="radio" name="problem_approach" value="Hỏi AI gợi ý hướng đi rồi tự code" class="w-4 h-4 mt-0.5">
+                  <span class="choice-title text-sm font-medium text-slate-700">Trao đổi hướng giải / thuật toán với AI trước, sau đó tự viết code</span>
+                </label>
+                <label class="choice-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                  <input type="radio" name="problem_approach" value="Nhờ AI viết khung code rồi sửa lại" class="w-4 h-4 mt-0.5">
+                  <span class="choice-title text-sm font-medium text-slate-700">Nhờ AI sinh sẵn đoạn code mẫu rồi đọc và chỉnh sửa lại theo yêu cầu</span>
+                </label>
+                <label class="choice-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                  <input type="radio" name="problem_approach" value="Đưa thẳng đề cho AI giải hoàn chỉnh" class="w-4 h-4 mt-0.5">
+                  <span class="choice-title text-sm font-medium text-slate-700">Nhập thẳng đề bài cho AI giải hoàn chỉnh, chạy thử đúng kết quả là xong</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Conditional block: Shown ONLY if user NEVER used AI -->
+          <div id="non-ai-user-details" class="hidden space-y-4">
+            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-sm flex items-start gap-3">
+              <i class="fa-solid fa-lightbulb mt-0.5 text-amber-600"></i>
+              <div>
+                <p class="font-bold">Ghi nhận nhóm đối chứng (Chưa sử dụng AI)</p>
+                <p class="text-xs text-amber-800 mt-0.5">Ý kiến của bạn rất giá trị để so sánh với nhóm sinh viên có dùng AI.</p>
+              </div>
+            </div>
+            <div id="q-non-ai-reason" class="rounded-2xl p-1 -m-1 transition">
+              <label class="block text-sm font-bold text-slate-800 mb-2.5">
+                Lý do chính bạn chưa sử dụng AI khi học lập trình? <span class="text-red-500">*</span>
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <label class="choice-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                  <input type="radio" name="non_ai_reason" value="Muốn tự rèn tư duy độc lập hoàn toàn" class="w-4 h-4">
+                  <span class="choice-title text-sm font-medium text-slate-700">Muốn tự rèn tư duy độc lập hoàn toàn</span>
+                </label>
+                <label class="choice-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                  <input type="radio" name="non_ai_reason" value="Lo ngại lệ thuộc hoặc code AI sai" class="w-4 h-4">
+                  <span class="choice-title text-sm font-medium text-slate-700">Lo ngại lệ thuộc hoặc AI đưa code sai</span>
+                </label>
+                <label class="choice-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                  <input type="radio" name="non_ai_reason" value="Thích đọc tài liệu gốc / StackOverflow" class="w-4 h-4">
+                  <span class="choice-title text-sm font-medium text-slate-700">Quen đọc tài liệu gốc / sách / YouTube</span>
+                </label>
+                <label class="choice-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                  <input type="radio" name="non_ai_reason" value="Chưa biết cách dùng hiệu quả" class="w-4 h-4">
+                  <span class="choice-title text-sm font-medium text-slate-700">Chưa tiếp cận hoặc chưa biết cách dùng</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 flex items-center justify-between gap-3">
+            <button type="button" onclick="goToStep(1)"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition cursor-pointer">
+              <i class="fa-solid fa-arrow-left"></i>
+              <span>Quay lại</span>
+            </button>
+            <button type="button" onclick="validateAndGoToStep(3)"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-md shadow-indigo-500/25 transition cursor-pointer">
+              <span>Tiếp tục: Lợi ích &amp; Rủi ro</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= STEP 3: LỢI ÍCH & NGUY CƠ PHỤ THUỘC (MỤC TIÊU 2 & 3) ================= -->
+      <div id="step-content-3" class="step-content hidden space-y-5 animate-fade-in">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm space-y-7">
+          <div class="border-b border-slate-100 pb-4">
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 mb-2">Phần 3 · Mục tiêu 2 &amp; 3</span>
+            <h2 class="text-xl font-bold font-display text-slate-900">Đánh Giá Lợi Ích &amp; Nguy Cơ Phụ Thuộc Vào AI</h2>
+            <p class="text-sm text-slate-500 mt-1">
+              Chọn mức độ đồng ý theo thang điểm <strong>1</strong> (Hoàn toàn không đồng ý) đến <strong>5</strong> (Hoàn toàn đồng ý).
+            </p>
+          </div>
+
+          <!-- Legend -->
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200/80 rounded-xl px-4 py-2.5 text-[11px] sm:text-xs text-slate-600 font-medium">
+            <span><strong>1:</strong> Rất không đồng ý</span>
+            <span><strong>2:</strong> Không đồng ý</span>
+            <span><strong>3:</strong> Trung lập</span>
+            <span><strong>4:</strong> Đồng ý</span>
+            <span><strong>5:</strong> Rất đồng ý</span>
+          </div>
+
+          <!-- 3A: LỢI ÍCH -->
+          <div class="space-y-4">
+            <div class="flex items-center gap-2 text-emerald-700 font-bold text-sm uppercase tracking-wide">
+              <i class="fa-solid fa-arrow-trend-up"></i>
+              <span>A. Lợi ích của AI đối với việc tự học lập trình (Mục tiêu 2)</span>
+            </div>
+
+            <div id="likert-benefits-container" class="space-y-3.5">
+              <!-- Populated cleanly via JS or static markup — static markup is super transparent & accessible -->
+              <div class="likert-row p-4 rounded-2xl border border-slate-200 bg-slate-50/40" data-field="benefit_understand" data-theme="indigo">
+                <p class="text-sm font-semibold text-slate-800 mb-3">9. AI giúp tôi hiểu nhanh các khái niệm, cú pháp và logic của đoạn code phức tạp.</p>
+                <div class="grid grid-cols-5 gap-2">
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="1">1</button>
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="2">2</button>
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="3">3</button>
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="4">4</button>
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="5">5</button>
+                </div>
+                <input type="hidden" name="benefit_understand" value="">
+              </div>
+
+              <div class="likert-row p-4 rounded-2xl border border-slate-200 bg-slate-50/40" data-field="benefit_debug" data-theme="indigo">
+                <p class="text-sm font-semibold text-slate-800 mb-3">10. AI giúp tôi phát hiện nguyên nhân lỗi (debug) và sửa lỗi nhanh hơn nhiều so với tự tìm kiếm.</p>
+                <div class="grid grid-cols-5 gap-2">
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="1">1</button>
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="2">2</button>
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="3">3</button>
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="4">4</button>
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="5">5</button>
+                </div>
+                <input type="hidden" name="benefit_debug" value="">
+              </div>
+
+              <div class="likert-row p-4 rounded-2xl border border-slate-200 bg-slate-50/40" data-field="benefit_productivity" data-theme="indigo">
+                <p class="text-sm font-semibold text-slate-800 mb-3">11. AI giúp tôi tiết kiệm đáng kể thời gian hoàn thành bài tập, thực hành và đồ án môn học.</p>
+                <div class="grid grid-cols-5 gap-2">
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="1">1</button>
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="2">2</button>
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="3">3</button>
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="4">4</button>
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="5">5</button>
+                </div>
+                <input type="hidden" name="benefit_productivity" value="">
+              </div>
+
+              <div class="likert-row p-4 rounded-2xl border border-slate-200 bg-slate-50/40" data-field="benefit_motivation" data-theme="indigo">
+                <p class="text-sm font-semibold text-slate-800 mb-3">12. Có AI hỗ trợ như "gia sư 24/7" giúp tôi tự tin hơn và ít nản lòng khi tự học công nghệ mới.</p>
+                <div class="grid grid-cols-5 gap-2">
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="1">1</button>
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="2">2</button>
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="3">3</button>
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="4">4</button>
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="5">5</button>
+                </div>
+                <input type="hidden" name="benefit_motivation" value="">
+              </div>
+            </div>
+          </div>
+
+          <!-- 3B: HẠN CHẾ & NGUY CƠ PHỤ THUỘC -->
+          <div id="risks-section" class="space-y-4 pt-2 border-t border-slate-100">
+            <div class="flex items-center gap-2 text-amber-700 font-bold text-sm uppercase tracking-wide">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+              <span>B. Hạn chế &amp; Nguy cơ phụ thuộc vào AI (Mục tiêu 3)</span>
+            </div>
+
+            <div class="space-y-3.5">
+              <div class="likert-row p-4 rounded-2xl border border-slate-200 bg-amber-50/30" data-field="risk_copy_paste" data-theme="amber">
+                <p class="text-sm font-semibold text-slate-800 mb-3">13. Tôi từng (hoặc thường) copy-paste code từ AI mà chưa thực sự hiểu rõ từng dòng code chạy thế nào.</p>
+                <div class="grid grid-cols-5 gap-2">
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="1">1</button>
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="2">2</button>
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="3">3</button>
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="4">4</button>
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="5">5</button>
+                </div>
+                <input type="hidden" name="risk_copy_paste" value="">
+              </div>
+
+              <div class="likert-row p-4 rounded-2xl border border-slate-200 bg-amber-50/30" data-field="risk_thinking" data-theme="amber">
+                <p class="text-sm font-semibold text-slate-800 mb-3">14. Việc lạm dụng AI làm giảm khả năng tự tư duy thuật toán và tự giải quyết vấn đề độc lập của tôi.</p>
+                <div class="grid grid-cols-5 gap-2">
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="1">1</button>
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="2">2</button>
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="3">3</button>
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="4">4</button>
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="5">5</button>
+                </div>
+                <input type="hidden" name="risk_thinking" value="">
+              </div>
+
+              <div class="likert-row p-4 rounded-2xl border border-slate-200 bg-amber-50/30" data-field="risk_no_ai_anxiety" data-theme="amber">
+                <p class="text-sm font-semibold text-slate-800 mb-3">15. Tôi cảm thấy lúng túng hoặc giảm hiệu suất rõ rệt khi phải viết code không có AI (thi giấy, live coding, phỏng vấn).</p>
+                <div class="grid grid-cols-5 gap-2">
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="1">1</button>
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="2">2</button>
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="3">3</button>
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="4">4</button>
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="5">5</button>
+                </div>
+                <input type="hidden" name="risk_no_ai_anxiety" value="">
+              </div>
+
+              <div class="likert-row p-4 rounded-2xl border border-slate-200 bg-amber-50/30" data-field="risk_hallucination" data-theme="amber">
+                <p class="text-sm font-semibold text-slate-800 mb-3">16. Tôi gặp khó khăn khi AI sinh code sai logic / lỗi thời ("ảo giác AI") và ngại đọc tài liệu chính thức (docs).</p>
+                <div class="grid grid-cols-5 gap-2">
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="1">1</button>
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="2">2</button>
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="3">3</button>
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="4">4</button>
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="5">5</button>
+                </div>
+                <input type="hidden" name="risk_hallucination" value="">
+              </div>
+
+              <!-- Q17: Tự đánh giá mức độ phụ thuộc -->
+              <div class="likert-row p-4 rounded-2xl border border-slate-200 bg-slate-50/60" data-field="dependency_level" data-theme="amber">
+                <p class="text-sm font-semibold text-slate-800 mb-1">17. Bạn tự đánh giá mức độ phụ thuộc vào AI khi lập trình hiện nay của mình là bao nhiêu? <span class="text-red-500">*</span></p>
+                <p class="text-xs text-slate-500 mb-3">1 = Hoàn toàn độc lập · 5 = Rất phụ thuộc (khó tự code nếu thiếu AI)</p>
+                <div class="grid grid-cols-5 gap-2">
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="1">1</button>
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="2">2</button>
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="3">3</button>
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="4">4</button>
+                  <button type="button" class="likert-btn py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-600" data-value="5">5</button>
+                </div>
+                <input type="hidden" name="dependency_level" value="">
+              </div>
+            </div>
+          </div>
+
+          <!-- Q18: Ảnh hưởng tổng thể -->
+          <div id="q-overall-impact" class="rounded-2xl p-1 -m-1 transition pt-2 border-t border-slate-100">
+            <label class="block text-sm font-bold text-slate-800 mb-2.5">
+              18. Đánh giá chung: Việc dùng AI tác động thế nào đến khả năng tự học lập trình của bạn? <span class="text-red-500">*</span>
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="choice-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                <input type="radio" name="overall_impact" value="Tích cực rõ rệt (học nhanh & hiểu sâu)" class="w-4 h-4 mt-0.5">
+                <div>
+                  <span class="choice-title block text-sm font-medium text-slate-800">Tích cực rõ rệt</span>
+                  <span class="text-xs text-slate-500">Học nhanh hơn, hiểu sâu hơn và biết tự kiểm soát</span>
+                </div>
+              </label>
+              <label class="choice-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                <input type="radio" name="overall_impact" value="Tích cực nhưng dễ hổng kiến thức nền" class="w-4 h-4 mt-0.5">
+                <div>
+                  <span class="choice-title block text-sm font-medium text-slate-800">Tích cực nhưng có rủi ro</span>
+                  <span class="text-xs text-slate-500">Làm bài nhanh nhưng đôi khi thấy hổng kiến thức nền</span>
+                </div>
+              </label>
+              <label class="choice-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                <input type="radio" name="overall_impact" value="Trung lập (không thay đổi nhiều)" class="w-4 h-4 mt-0.5">
+                <div>
+                  <span class="choice-title block text-sm font-medium text-slate-800">Trung lập</span>
+                  <span class="text-xs text-slate-500">Không tác động rõ rệt đến năng lực tự học</span>
+                </div>
+              </label>
+              <label class="choice-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                <input type="radio" name="overall_impact" value="Tiêu cực (giảm khả năng tự code)" class="w-4 h-4 mt-0.5">
+                <div>
+                  <span class="choice-title block text-sm font-medium text-slate-800">Tiêu cực</span>
+                  <span class="text-xs text-slate-500">Bị ỷ lại, giảm khả năng tự tư duy &amp; tự viết code</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="pt-3 flex items-center justify-between gap-3">
+            <button type="button" onclick="goToStep(2)"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition cursor-pointer">
+              <i class="fa-solid fa-arrow-left"></i>
+              <span>Quay lại</span>
+            </button>
+            <button type="button" onclick="validateAndGoToStep(4)"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-md shadow-indigo-500/25 transition cursor-pointer">
+              <span>Tiếp tục: Giải pháp &amp; Gửi</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= STEP 4: GIẢI PHÁP & XÁC NHẬN GỬI (MỤC TIÊU 4) ================= -->
+      <div id="step-content-4" class="step-content hidden space-y-5 animate-fade-in">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm space-y-6">
+          <div class="border-b border-slate-100 pb-4">
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-violet-50 text-violet-700 mb-2">Phần 4 · Mục tiêu 4 &amp; Hoàn tất</span>
+            <h2 class="text-xl font-bold font-display text-slate-900">Đề Xuất Giải Pháp Sử Dụng AI Hiệu Quả</h2>
+            <p class="text-sm text-slate-500 mt-1">Định hướng cách dùng AI hợp lý giúp phát triển tư duy lập trình độc lập cho sinh viên CNTT.</p>
+          </div>
+
+          <!-- Q19: Giải pháp hiệu quả -->
+          <div id="q-solutions" class="rounded-2xl p-1 -m-1 transition">
+            <label class="block text-sm font-bold text-slate-800 mb-1">
+              19. Theo bạn, những giải pháp nào giúp sinh viên dùng AI hiệu quả mà không mất tư duy lập trình? <span class="text-red-500">*</span>
+            </label>
+            <p class="text-xs text-slate-500 mb-2.5">Chọn một hoặc nhiều giải pháp bạn thấy thiết thực nhất.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="choice-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                <input type="checkbox" name="effective_solutions" value="Tự suy nghĩ & code trước 15-30 phút rồi mới hỏi AI" class="w-4 h-4 mt-0.5 rounded">
+                <span class="choice-title text-sm font-medium text-slate-700">Quy tắc tự suy nghĩ &amp; tự viết code trước 15–30 phút rồi mới hỏi AI</span>
+              </label>
+              <label class="choice-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                <input type="checkbox" name="effective_solutions" value="Yêu cầu AI giải thích nguyên lý từng dòng code" class="w-4 h-4 mt-0.5 rounded">
+                <span class="choice-title text-sm font-medium text-slate-700">Luôn yêu cầu AI giải thích từng dòng &amp; đặt câu hỏi phản biện lại</span>
+              </label>
+              <label class="choice-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                <input type="checkbox" name="effective_solutions" value="Không copy-paste, tự gõ lại và tự test" class="w-4 h-4 mt-0.5 rounded">
+                <span class="choice-title text-sm font-medium text-slate-700">Tuyệt đối không copy-paste mù quáng; tự gõ lại và tự viết test kiểm thử</span>
+              </label>
+              <label class="choice-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                <input type="checkbox" name="effective_solutions" value="Dùng AI để review code và gợi ý edge-case" class="w-4 h-4 mt-0.5 rounded">
+                <span class="choice-title text-sm font-medium text-slate-700">Chỉ dùng AI để review code, tìm bug và gợi ý edge-case</span>
+              </label>
+              <label class="choice-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                <input type="checkbox" name="effective_solutions" value="Tắt autocomplete AI khi luyện thuật toán nền tảng" class="w-4 h-4 mt-0.5 rounded">
+                <span class="choice-title text-sm font-medium text-slate-700">Tắt gợi ý code tự động (Copilot) khi đang học thuật toán nền tảng</span>
+              </label>
+              <label class="choice-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                <input type="checkbox" name="effective_solutions" value="Giảng viên hướng dẫn prompt học tập & thi vấn đáp" class="w-4 h-4 mt-0.5 rounded">
+                <span class="choice-title text-sm font-medium text-slate-700">Giảng viên hướng dẫn cách dùng AI đúng &amp; đánh giá qua vấn đáp / live code</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Q20: Đề xuất mở -->
+          <div>
+            <label for="textarea-suggestion" class="block text-sm font-bold text-slate-800 mb-1.5">
+              20. Chia sẻ hoặc đề xuất thêm của bạn về cách tự học lập trình trong thời đại AI <span class="font-normal text-slate-400">— Không bắt buộc</span>
+            </label>
+            <textarea id="textarea-suggestion" rows="3" placeholder="Ví dụ: Kinh nghiệm cá nhân, cách viết prompt để hiểu sâu hơn, hoặc lời khuyên cho các bạn khóa dưới..."
+              class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none text-sm transition"></textarea>
+          </div>
+
+          <!-- Q21: Phỏng vấn sâu (tùy chọn) -->
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-3">
+            <label class="block text-sm font-bold text-slate-800">
+              21. Nhóm nghiên cứu có phỏng vấn ngắn (5–10 phút) để khai thác sâu hơn. Bạn có sẵn sàng tham gia không?
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="choice-card flex items-center gap-3 p-3 rounded-xl border border-slate-200 cursor-pointer bg-white is-selected">
+                <input type="radio" name="interview_optin" value="Không (Chỉ khảo sát ẩn danh)" checked class="w-4 h-4">
+                <span class="choice-title text-sm font-medium text-slate-700">Không, tôi chỉ gửi khảo sát ẩn danh</span>
+              </label>
+              <label class="choice-card flex items-center gap-3 p-3 rounded-xl border border-slate-200 cursor-pointer bg-white">
+                <input type="radio" name="interview_optin" value="Có, sẵn sàng chia sẻ" class="w-4 h-4">
+                <span class="choice-title text-sm font-medium text-slate-700">Có, tôi sẵn sàng chia sẻ thêm</span>
+              </label>
+            </div>
+            <div id="interview-contact-wrapper" class="hidden pt-1">
+              <input type="text" id="input-interview-contact" placeholder="Nhập Email / Zalo / Facebook để nhóm liên hệ (chỉ dùng cho nghiên cứu)..."
+                class="w-full px-4 py-2.5 rounded-xl border border-indigo-200 bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none text-sm">
+            </div>
+          </div>
+
+          <!-- Tóm tắt trước khi gửi -->
+          <div class="rounded-2xl bg-indigo-50/70 border border-indigo-100 p-4 sm:p-5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-700 mb-3 flex items-center gap-2">
+              <i class="fa-solid fa-clipboard-check"></i> Tóm tắt thông tin phản hồi
+            </h3>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+              <div class="bg-white/80 rounded-xl p-2.5 border border-indigo-100">
+                <span class="block text-slate-400">Đối tượng</span>
+                <span id="summary-year" class="font-bold text-slate-800">-</span>
+              </div>
+              <div class="bg-white/80 rounded-xl p-2.5 border border-indigo-100">
+                <span class="block text-slate-400">Chuyên ngành</span>
+                <span id="summary-major" class="font-bold text-slate-800 line-clamp-1">-</span>
+              </div>
+              <div class="bg-white/80 rounded-xl p-2.5 border border-indigo-100">
+                <span class="block text-slate-400">Tần suất AI</span>
+                <span id="summary-freq" class="font-bold text-slate-800 line-clamp-1">-</span>
+              </div>
+              <div class="bg-white/80 rounded-xl p-2.5 border border-indigo-100">
+                <span class="block text-slate-400">Tác động chung</span>
+                <span id="summary-impact" class="font-bold text-slate-800 line-clamp-1">-</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2 flex items-center justify-between gap-3">
+            <button type="button" onclick="goToStep(3)"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition cursor-pointer">
+              <i class="fa-solid fa-arrow-left"></i>
+              <span>Quay lại</span>
+            </button>
+            <button type="button" id="submit-btn" onclick="submitSurvey()"
+              class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-700 hover:to-cyan-700 text-white font-bold text-sm shadow-lg shadow-indigo-500/30 transition cursor-pointer">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>Gửi Phiếu Khảo Sát</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= SUCCESS CARD ================= -->
+      <div id="survey-success-card" class="hidden animate-fade-in">
+        <div class="bg-white rounded-3xl p-7 sm:p-10 border border-slate-200 shadow-lg text-center max-w-2xl mx-auto">
+          <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-5 text-3xl shadow-inner">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold font-display text-slate-900 mb-2">
+            Cảm Ơn Bạn Đã Tham Gia Khảo Sát!
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 mb-6">
+            Phản hồi của bạn đã được ghi nhận và đóng góp trực tiếp vào đề tài nghiên cứu về <strong>AI &amp; Khả năng tự học lập trình của sinh viên CNTT</strong>.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left bg-slate-50 rounded-2xl p-4 border border-slate-200 mb-5">
+            <div>
+              <span class="text-[11px] font-bold uppercase text-slate-400 block">Mã Phiếu Khảo Sát</span>
+              <span id="success-survey-id" class="font-mono text-sm font-bold text-indigo-700">ITAI-000000</span>
+            </div>
+            <div>
+              <span class="text-[11px] font-bold uppercase text-slate-400 block">Thời Gian Ghi Nhận</span>
+              <span id="success-timestamp" class="font-mono text-sm font-semibold text-slate-700">-</span>
+            </div>
+          </div>
+
+          <div id="sync-status-note" class="text-xs rounded-xl px-4 py-2.5 mb-6 inline-flex items-center gap-2 bg-emerald-50 text-emerald-700 border border-emerald-200">
+            <i class="fa-solid fa-table"></i>
+            <span>Đã gửi dữ liệu đồng bộ về Google Sheets thành công.</span>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button type="button" onclick="resetSurveyForm()"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition cursor-pointer">
+              <i class="fa-solid fa-rotate-right"></i>
+              <span>Làm thêm phiếu khảo sát khác</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </form>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-200/80 bg-white/80 backdrop-blur-sm py-5 mt-8">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p>Đề tài nghiên cứu khoa học sinh viên CNTT · Khảo sát tự học lập trình cùng AI</p>
+      <a href="admin.html" class="inline-flex items-center gap-1.5 text-slate-500 hover:text-indigo-600 font-medium transition">
+        <i class="fa-solid fa-chart-pie"></i>
+        <span>Quản trị &amp; Kết nối Google Sheets</span>
+      </a>
+    </div>
+  </footer>
+
+  <script src="app.js?v=20261126_1"></script>
+</body>
+</html>
