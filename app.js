@@ -9,7 +9,7 @@
 // Dán URL Web App từ Google Apps Script vào giữa dấu ngoặc kép bên dưới,
 // sau đó commit & push lên GitHub để mọi người gửi phiếu đều tự đổ về Google Sheets!
 // ============================================================================
-const DEFAULT_GOOGLE_SHEET_WEBHOOK = "";
+const DEFAULT_GOOGLE_SHEET_WEBHOOK = "https://script.google.com/macros/s/AKfycbw3Z7gwu8pTlO_zWohrmgKitJaXzwzknzGnACpLdSQu9InEz5xaI1fzBinD0gXQI5lLPQ/exec";
 
 const STORAGE_RESPONSES_KEY = "ai_coding_survey_responses";
 const STORAGE_WEBHOOK_KEY = "ai_coding_survey_webhook_url";
