@@ -1,118 +1,237 @@
 /**
- * Researcher Analytics Dashboard, Google Sheets Sync & CSV/JSON Export
- * Reuses STORAGE_RESPONSES_KEY, STORAGE_WEBHOOK_KEY, DEFAULT_GOOGLE_SHEET_WEBHOOK from app.js
+ * Password-protected Researcher Analytics Dashboard & CSV/JSON Export
+ * Reuses STORAGE_RESPONSES_KEY and getActiveWebhookUrl() from app.js
  */
 
-let currentDataSource = "local"; // 'local' | 'sheet'
-let sheetRowsCache = [];
+// SHA-256 hash of default admin password ("admin2026")
+// Để đổi mật khẩu, thay mã SHA-256 của mật khẩu mới vào hằng số dưới đây.
+const ADMIN_PASSWORD_HASH = "6051fc84a7a0d74c225fb18a496b09952da5642e60723ecae543298edd7d82d6";
+const ADMIN_SESSION_KEY = "ai_survey_admin_unlocked";
+
+let currentDataSource = "local"; // 'local' | 'remote'
+let remoteRowsCache = [];
 const chartInstances = {};
 
 document.addEventListener("DOMContentLoaded", () => {
-  initWebhookInputState();
-  renderDashboard();
+  if (isAdminUnlocked()) {
+    revealAdminDashboard();
+  } else {
+    showLockScreen();
+  }
 });
 
-function initWebhookInputState() {
-  const input = document.getElementById("webhook-url-input");
-  const activeUrl = getActiveWebhookUrl();
-  if (input && activeUrl) {
-    input.value = activeUrl;
+/**
+ * Pure-JS SHA-256 (works reliably on https://, localhost, and file://)
+ */
+function sha256Hex(ascii) {
+  const rightRotate = (value, amount) => (value >>> amount) | (value << (32 - amount));
+  const mathPow = Math.pow;
+  const maxWord = mathPow(2, 32);
+  let result = "";
+  const words = [];
+
+  const utf8 = unescape(encodeURIComponent(ascii));
+  const asciiBitLength = utf8.length * 8;
+
+  let hash = sha256Hex.h || [];
+  let k = sha256Hex.k || [];
+  let primeCounter = k.length;
+  const isComposite = {};
+
+  for (let candidate = 2; primeCounter < 64; candidate++) {
+    if (!isComposite[candidate]) {
+      for (let i = 0; i < 313; i += candidate) {
+        isComposite[i] = candidate;
+      }
+      hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+      k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+    }
   }
-  updateWebhookBadge(activeUrl);
+  sha256Hex.h = hash;
+  sha256Hex.k = k;
+  hash = hash.slice(0, 8);
+
+  const padded = utf8 + "\x80";
+  let paddedStr = padded;
+  while ((paddedStr.length % 64) - 56) paddedStr += "\x00";
+
+  for (let i = 0; i < paddedStr.length; i++) {
+    const j = paddedStr.charCodeAt(i);
+    words[i >> 2] |= j << (((3 - i) % 4) * 8);
+  }
+  words[words.length] = (asciiBitLength / maxWord) | 0;
+  words[words.length] = asciiBitLength;
+
+  for (let j = 0; j < words.length;) {
+    const w = words.slice(j, (j += 16));
+    const oldHash = hash.slice(0);
+
+    for (let i = 0; i < 64; i++) {
+      const w15 = w[i - 15];
+      const w2 = w[i - 2];
+      const a = hash[0];
+      const e = hash[4];
+      const temp1 =
+        hash[7] +
+        (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
+        ((e & hash[5]) ^ (~e & hash[6])) +
+        k[i] +
+        (w[i] =
+          i < 16
+            ? w[i]
+            : (w[i - 16] +
+                (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
+                w[i - 7] +
+                (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) |
+              0);
+      const temp2 =
+        (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
+        ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+
+      hash = [(temp1 + temp2) | 0].concat(hash);
+      hash[4] = (hash[4] + temp1) | 0;
+      hash.pop();
+    }
+
+    for (let i = 0; i < 8; i++) {
+      hash[i] = (hash[i] + oldHash[i]) | 0;
+    }
+  }
+
+  for (let i = 0; i < 8; i++) {
+    for (let j = 3; j + 1; j--) {
+      const b = (hash[i] >> (j * 8)) & 255;
+      result += (b < 16 ? "0" : "") + b.toString(16);
+    }
+  }
+  return result;
 }
 
-function updateWebhookBadge(url) {
-  const badge = document.getElementById("webhook-badge");
-  if (!badge) return;
+function isAdminUnlocked() {
+  try {
+    return sessionStorage.getItem(ADMIN_SESSION_KEY) === "1";
+  } catch (e) {
+    return false;
+  }
+}
 
-  if (url && url.startsWith("http")) {
-    const isHardcoded = typeof DEFAULT_GOOGLE_SHEET_WEBHOOK === "string" && DEFAULT_GOOGLE_SHEET_WEBHOOK.startsWith("http");
-    badge.className = "inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200";
-    badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> <span>${isHardcoded ? "Đã gắn vào app.js (Sẵn sàng Git)" : "Đã lưu cục bộ (Test)"}</span>`;
+function showLockScreen() {
+  document.getElementById("admin-lock-screen").classList.remove("hidden");
+  document.getElementById("admin-dashboard").classList.add("hidden");
+  document.getElementById("btn-lock-admin").classList.add("hidden");
+  const pwdInput = document.getElementById("admin-password-input");
+  if (pwdInput) {
+    pwdInput.value = "";
+    pwdInput.focus();
+  }
+}
+
+function revealAdminDashboard() {
+  document.getElementById("admin-lock-screen").classList.add("hidden");
+  document.getElementById("admin-dashboard").classList.remove("hidden");
+  document.getElementById("btn-lock-admin").classList.remove("hidden");
+  document.getElementById("admin-login-error").classList.add("hidden");
+  renderDashboard();
+}
+
+function attemptAdminLogin() {
+  const pwdInput = document.getElementById("admin-password-input");
+  const errEl = document.getElementById("admin-login-error");
+  const entered = pwdInput ? pwdInput.value : "";
+
+  if (sha256Hex(entered) === ADMIN_PASSWORD_HASH) {
+    try {
+      sessionStorage.setItem(ADMIN_SESSION_KEY, "1");
+    } catch (e) {}
+    revealAdminDashboard();
   } else {
-    badge.className = "inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200";
-    badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500"></span> <span>Chưa gắn link Webhook</span>';
+    errEl.classList.remove("hidden");
+    if (pwdInput) {
+      pwdInput.select();
+      pwdInput.focus();
+    }
   }
 }
 
-function showWebhookFeedback(type, message) {
-  const el = document.getElementById("webhook-feedback");
+function logoutAdmin() {
+  try {
+    sessionStorage.removeItem(ADMIN_SESSION_KEY);
+  } catch (e) {}
+  showLockScreen();
+}
+
+function togglePasswordVisibility() {
+  const pwdInput = document.getElementById("admin-password-input");
+  const icon = document.getElementById("password-eye-icon");
+  if (!pwdInput || !icon) return;
+
+  if (pwdInput.type === "password") {
+    pwdInput.type = "text";
+    icon.className = "fa-regular fa-eye-slash";
+  } else {
+    pwdInput.type = "password";
+    icon.className = "fa-regular fa-eye";
+  }
+}
+
+function showAdminStatus(type, message) {
+  const el = document.getElementById("admin-status-banner");
   if (!el) return;
   el.classList.remove("hidden");
   if (type === "success") {
-    el.className = "rounded-xl px-4 py-3 text-xs sm:text-sm bg-emerald-50 text-emerald-800 border border-emerald-200";
+    el.className = "rounded-2xl px-4 py-3 text-xs sm:text-sm bg-emerald-50 text-emerald-800 border border-emerald-200";
   } else if (type === "error") {
-    el.className = "rounded-xl px-4 py-3 text-xs sm:text-sm bg-red-50 text-red-800 border border-red-200";
+    el.className = "rounded-2xl px-4 py-3 text-xs sm:text-sm bg-red-50 text-red-800 border border-red-200";
   } else {
-    el.className = "rounded-xl px-4 py-3 text-xs sm:text-sm bg-indigo-50 text-indigo-800 border border-indigo-200";
+    el.className = "rounded-2xl px-4 py-3 text-xs sm:text-sm bg-indigo-50 text-indigo-800 border border-indigo-200";
   }
   el.innerHTML = message;
 }
 
-async function saveWebhookConfig() {
-  const url = document.getElementById("webhook-url-input")?.value.trim() || "";
-  if (!url.startsWith("https://script.google.com/")) {
-    showWebhookFeedback("error", "URL chưa hợp lệ. Hãy dán đúng đường link Google Apps Script Web App (bắt đầu bằng <code>https://script.google.com/.../exec</code>).");
-    return;
-  }
+async function loadRemoteResponses() {
+  if (!isAdminUnlocked()) return;
 
-  localStorage.setItem(STORAGE_WEBHOOK_KEY, url);
-  updateWebhookBadge(url);
-  showWebhookFeedback("info", '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Đang kiểm tra kết nối tới Google Apps Script...');
-
-  try {
-    const res = await fetch(url);
-    const json = await res.json();
-    if (json && json.status === "ok") {
-      showWebhookFeedback("success", `<strong>Kết nối thành công!</strong> Google Sheet hiện có <strong>${json.total_rows || 0}</strong> dòng dữ liệu. Hãy nhớ copy dòng cấu hình dán vào <code>app.js</code> trước khi push GitHub.`);
-    } else {
-      showWebhookFeedback("info", "Đã lưu URL Webhook. Nếu đây là Apps Script phiên bản cũ, hãy thử gửi 1 phiếu khảo sát để kiểm tra trực tiếp trong Sheet.");
-    }
-  } catch (e) {
-    showWebhookFeedback("info", "Đã lưu URL tạm trên trình duyệt! (Lưu ý: nếu trình duyệt chặn đọc phản hồi CORS khi mở từ file nội bộ, phiếu khảo sát gửi đi vẫn đẩy vào Google Sheet bình thường khi deployed/chọn quyền <em>Anyone</em>).");
-  }
-}
-
-async function loadFromGoogleSheet() {
-  const url = document.getElementById("webhook-url-input")?.value.trim() || getActiveWebhookUrl();
+  const url = getActiveWebhookUrl();
   if (!url) {
-    showWebhookFeedback("error", "Vui lòng nhập URL Google Apps Script Web App trước khi tải dữ liệu từ Google Sheets.");
+    showAdminStatus("error", "Chưa cấu hình endpoint đồng bộ trực tuyến trong hệ thống.");
     return;
   }
 
-  showWebhookFeedback("info", '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Đang tải dữ liệu trực tiếp từ Google Sheets...');
+  showAdminStatus("info", '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Đang tải dữ liệu trực tuyến từ máy chủ...');
 
   try {
     const separator = url.includes("?") ? "&" : "?";
     const res = await fetch(`${url}${separator}action=read&t=${Date.now()}`);
     const json = await res.json();
     if (json && json.status === "success" && Array.isArray(json.rows)) {
-      sheetRowsCache = json.rows.slice().reverse();
-      switchDataSource("sheet");
-      showWebhookFeedback("success", `Đã tải thành công <strong>${sheetRowsCache.length}</strong> phản hồi mới nhất từ Google Sheets!`);
+      remoteRowsCache = json.rows.slice().reverse();
+      switchDataSource("remote");
+      showAdminStatus("success", `Đã tải thành công <strong>${remoteRowsCache.length}</strong> phản hồi mới nhất từ hệ thống.`);
     } else {
-      showWebhookFeedback("error", "Không đọc được dữ liệu từ Google Sheet. Hãy đảm bảo bạn đã triển khai đúng file <code>google-apps-script.js</code> mới nhất.");
+      showAdminStatus("error", "Không đọc được dữ liệu từ máy chủ.");
     }
   } catch (err) {
-    showWebhookFeedback("error", "Không thể kết nối GET tới Google Apps Script. Kiểm tra lại quyền truy cập <strong>Who has access: Anyone</strong> khi Deploy.");
+    showAdminStatus("error", "Không thể kết nối tải dữ liệu trực tuyến. Vui lòng thử lại sau.");
   }
 }
 
 async function syncUnsyncedLocalRows() {
-  const url = document.getElementById("webhook-url-input")?.value.trim() || getActiveWebhookUrl();
+  if (!isAdminUnlocked()) return;
+
+  const url = getActiveWebhookUrl();
   if (!url) {
-    showWebhookFeedback("error", "Vui lòng dán URL Google Apps Script Webhook trước.");
+    showAdminStatus("error", "Chưa cấu hình endpoint đồng bộ trong hệ thống.");
     return;
   }
 
   const localRows = getLocalResponses();
   const pending = localRows.filter((r) => !r.synced_to_sheet);
   if (pending.length === 0) {
-    showWebhookFeedback("info", "Không có phiếu cục bộ nào đang chờ đồng bộ.");
+    showAdminStatus("info", "Không có phiếu lưu tạm nào đang chờ đồng bộ.");
     return;
   }
 
-  showWebhookFeedback("info", `<i class="fa-solid fa-spinner fa-spin mr-1"></i> Đang đẩy ${pending.length} phiếu lên Google Sheets...`);
+  showAdminStatus("info", `<i class="fa-solid fa-spinner fa-spin mr-1"></i> Đang đẩy ${pending.length} phiếu lưu tạm lên máy chủ...`);
 
   for (const row of pending.slice().reverse()) {
     try {
@@ -127,31 +246,7 @@ async function syncUnsyncedLocalRows() {
   }
 
   localStorage.setItem(STORAGE_RESPONSES_KEY, JSON.stringify(localRows));
-  showWebhookFeedback("success", `Đã đẩy xong <strong>${pending.length}</strong> phiếu cục bộ lên Google Sheets!`);
-}
-
-async function copyAppsScriptCode() {
-  try {
-    const res = await fetch("google-apps-script.js");
-    if (res.ok) {
-      const text = await res.text();
-      await navigator.clipboard.writeText(text);
-      showWebhookFeedback("success", "Đã copy toàn bộ code <code>google-apps-script.js</code> vào bộ nhớ tạm! Hãy dán vào Google Apps Script.");
-      return;
-    }
-  } catch (e) {}
-  showWebhookFeedback("info", "Mở trực tiếp file <code>google-apps-script.js</code> trong thư mục dự án để copy toàn bộ nội dung.");
-}
-
-async function copyAppJsSnippet() {
-  const url = document.getElementById("webhook-url-input")?.value.trim() || getActiveWebhookUrl() || "DAN_URL_WEB_APP_CUA_BAN_VAO_DAY";
-  const snippet = `const DEFAULT_GOOGLE_SHEET_WEBHOOK = "${url}";`;
-  try {
-    await navigator.clipboard.writeText(snippet);
-    showWebhookFeedback("success", `Đã copy: <code>${snippet}</code> — hãy dán thay thế dòng 10 trong file <code>app.js</code> trước khi push Git!`);
-  } catch (e) {
-    prompt("Copy đoạn code dưới đây dán vào dòng 10 của file app.js:", snippet);
-  }
+  showAdminStatus("success", `Đã đồng bộ xong <strong>${pending.length}</strong> phiếu lưu tạm!`);
 }
 
 function getLocalResponses() {
@@ -165,22 +260,22 @@ function getLocalResponses() {
 function switchDataSource(source) {
   currentDataSource = source;
   const btnLocal = document.getElementById("btn-source-local");
-  const btnSheet = document.getElementById("btn-source-sheet");
+  const btnRemote = document.getElementById("btn-source-remote");
 
-  if (source === "sheet") {
-    btnSheet.className = "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white transition cursor-pointer";
+  if (source === "remote") {
+    btnRemote.className = "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white transition cursor-pointer";
     btnLocal.className = "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer";
-    document.getElementById("kpi-source-label").innerText = "Nguồn: Google Sheets";
+    document.getElementById("kpi-source-label").innerText = "Nguồn: Trực tuyến";
   } else {
     btnLocal.className = "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white transition cursor-pointer";
-    btnSheet.className = "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer";
+    btnRemote.className = "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer";
     document.getElementById("kpi-source-label").innerText = "Nguồn: Cục bộ";
   }
   renderDashboard();
 }
 
 function getActiveDataset() {
-  return currentDataSource === "sheet" ? sheetRowsCache : getLocalResponses();
+  return currentDataSource === "remote" ? remoteRowsCache : getLocalResponses();
 }
 
 function toNum(v) {
@@ -195,6 +290,8 @@ function meanOf(nums) {
 }
 
 function renderDashboard() {
+  if (!isAdminUnlocked()) return;
+
   const allRows = getActiveDataset();
   const yearFilter = document.getElementById("filter-year")?.value || "";
   const searchFilter = (document.getElementById("filter-search")?.value || "").trim().toLowerCase();
@@ -215,7 +312,6 @@ function renderDashboard() {
     return true;
   });
 
-  // KPIs on allRows
   document.getElementById("kpi-total").innerText = allRows.length;
 
   const regularCount = allRows.filter((r) =>
@@ -303,7 +399,6 @@ function renderTable(rows) {
 function renderCharts(rows) {
   if (typeof Chart === "undefined") return;
 
-  // 1. AI Tools frequency
   const toolCounts = {};
   rows.forEach((r) => {
     String(r.ai_tools || "")
@@ -326,7 +421,6 @@ function renderCharts(rows) {
     }]
   }, { indexAxis: "y", plugins: { legend: { display: false } } });
 
-  // 2. Likert Averages (Benefits vs Risks)
   const likertLabels = [
     "Hiểu code nhanh",
     "Debug nhanh",
@@ -362,7 +456,6 @@ function renderCharts(rows) {
     plugins: { legend: { display: false } }
   });
 
-  // 3. Overall Impact Doughnut
   const impactCounts = {};
   rows.forEach((r) => {
     const val = r.overall_impact || "Chưa rõ";
@@ -380,7 +473,6 @@ function renderCharts(rows) {
     }]
   }, { plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } } } });
 
-  // 4. Effective Solutions
   const solCounts = {};
   rows.forEach((r) => {
     String(r.effective_solutions || "")
@@ -424,10 +516,8 @@ function drawChart(canvasId, type, data, extraOptions = {}) {
   });
 }
 
-/**
- * Export CSV with UTF-8 BOM (Excel & Google Sheets compatible)
- */
 function exportToCSV() {
+  if (!isAdminUnlocked()) return;
   const rows = getActiveDataset();
   if (rows.length === 0) {
     alert("Chưa có dữ liệu để xuất file CSV.");
@@ -466,6 +556,7 @@ function exportToCSV() {
 }
 
 function exportToJSON() {
+  if (!isAdminUnlocked()) return;
   const rows = getActiveDataset();
   if (rows.length === 0) {
     alert("Chưa có dữ liệu để xuất JSON.");
@@ -486,10 +577,9 @@ function downloadBlob(blob, filename) {
   URL.revokeObjectURL(url);
 }
 
-/**
- * Demo Sample Data Generator (strictly for Admin Testing)
- */
 function generateMockResponses() {
+  if (!isAdminUnlocked()) return;
+
   const years = ["Năm 1", "Năm 2", "Năm 3", "Năm 4 / Năm cuối"];
   const majors = ["Kỹ thuật phần mềm / Web & Mobile", "Khoa học dữ liệu / AI", "An toàn thông tin / Mạng máy tính", "Hệ thống thông tin / CNTT chung"];
   const baselines = ["Mới bắt đầu", "Trung bình", "Khá", "Tốt / Thành thạo"];
@@ -549,6 +639,7 @@ function generateMockResponses() {
 }
 
 function clearLocalResponses() {
+  if (!isAdminUnlocked()) return;
   if (!confirm("Xóa toàn bộ dữ liệu khảo sát đang lưu tạm trên trình duyệt này?")) return;
   localStorage.removeItem(STORAGE_RESPONSES_KEY);
   if (currentDataSource === "local") renderDashboard();

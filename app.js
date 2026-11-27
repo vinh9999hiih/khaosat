@@ -389,13 +389,13 @@ async function submitSurvey() {
   const statusNote = document.getElementById("sync-status-note");
   if (webhookUrl && syncSucceeded) {
     statusNote.className = "text-xs rounded-xl px-4 py-2.5 mb-6 inline-flex items-center gap-2 bg-emerald-50 text-emerald-700 border border-emerald-200";
-    statusNote.innerHTML = '<i class="fa-solid fa-table"></i> <span>Đã đồng bộ tự động vào Google Sheets thành công.</span>';
+    statusNote.innerHTML = '<i class="fa-solid fa-circle-check"></i> <span>Phản hồi của bạn đã được ghi nhận vào hệ thống thành công.</span>';
   } else if (!webhookUrl) {
     statusNote.className = "text-xs rounded-xl px-4 py-2.5 mb-6 inline-flex items-center gap-2 bg-amber-50 text-amber-800 border border-amber-200";
-    statusNote.innerHTML = '<i class="fa-solid fa-database"></i> <span>Đã lưu trên trình duyệt (chưa gắn link Google Sheets Webhook trong <code>app.js</code> / <code>admin.html</code>).</span>';
+    statusNote.innerHTML = '<i class="fa-solid fa-database"></i> <span>Phản hồi đã được lưu tạm trên thiết bị này.</span>';
   } else {
     statusNote.className = "text-xs rounded-xl px-4 py-2.5 mb-6 inline-flex items-center gap-2 bg-amber-50 text-amber-800 border border-amber-200";
-    statusNote.innerHTML = '<i class="fa-solid fa-wifi"></i> <span>Đã lưu dự phòng trên máy; vui lòng kiểm tra lại kết nối mạng/Webhook trong trang Quản trị.</span>';
+    statusNote.innerHTML = '<i class="fa-solid fa-wifi"></i> <span>Đã lưu dự phòng trên máy; vui lòng kiểm tra lại kết nối mạng.</span>';
   }
 
   triggerConfetti();
